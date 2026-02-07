@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>管理后台 - 个人成长知识库</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div>
+      <h1>管理后台</h1>
+      <p>维护内容与作者池</p>
+    </div>
+    <nav class="site-nav">
+      <a href="index.html">返回首页</a>
+      <a href="admin.html" class="active">管理后台</a>
+    </nav>
+  </header>
+
+  <main class="container admin">
+    <section class="admin-section">
+      <div class="section-title">
+        <h2>内容管理</h2>
+        <span>新增、编辑、删除知识库内容</span>
+      </div>
+      <form id="article-form" class="form-grid">
+        <input type="hidden" id="article-id" />
+        <label>
+          标题
+          <input type="text" id="article-title" required />
+        </label>
+        <label>
+          作者
+          <select id="article-author" required></select>
+        </label>
+        <label>
+          所属领域（逗号分隔）
+          <input type="text" id="article-domains" placeholder="例如：效率, 心态" required />
+        </label>
+        <label>
+          发布时间
+          <input type="date" id="article-date" required />
+        </label>
+        <label class="full">
+          内容
+          <textarea id="article-content" rows="6" required></textarea>
+        </label>
+        <div class="form-actions full">
+          <button type="submit" class="primary">保存内容</button>
+          <button type="button" id="article-reset">重置</button>
+        </div>
+      </form>
+      <div id="article-list" class="list"></div>
+    </section>
+
+    <section class="admin-section">
+      <div class="section-title">
+        <h2>作者池维护</h2>
+        <span>维护头像、名称、简介</span>
+      </div>
+      <form id="author-form" class="form-grid">
+        <input type="hidden" id="author-id" />
+        <label>
+          作者名称
+          <input type="text" id="author-name" required />
+        </label>
+        <label>
+          头像链接
+          <input type="url" id="author-avatar" placeholder="https://..." required />
+        </label>
+        <label class="full">
+          简介
+          <textarea id="author-bio" rows="3" required></textarea>
+        </label>
+        <div class="form-actions full">
+          <button type="submit" class="primary">保存作者</button>
+          <button type="button" id="author-reset">重置</button>
+        </div>
+      </form>
+      <div id="author-list" class="list"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>请在此维护知识库内容与作者信息</p>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
